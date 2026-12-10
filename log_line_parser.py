@@ -22,18 +22,18 @@ def parse_log_line(log_line: str) -> dict | None:
     log_dict = {}
     headings = ["timestamp", "log_level", "message"]
 
-    # 1. Check if the log_line is valid. If not, return None.
+    # Check if the log_line is valid. If not, return None.
     if not isinstance(log_line, str):
         return None
     print(log_line)
 
-    # 2. Split the line into its constituent parts: timestamp, log_level, and message.
+    # Split the line into its constituent parts: timestamp, log_level, and message.
     message_parts = log_line.strip().split(maxsplit=2) # List
     if len(message_parts) < 3:
         return None
     print(message_parts)
 
-    # 3. Clean up the log_level to remove the square brackets.
+    # Clean up the log_level to remove the square brackets.
     log_level = message_parts[1]
     has_brackets = log_level.startswith("[") and log_level.endswith("]")
     has_curly = log_level.startswith("{") and log_level.endswith("}")
@@ -42,13 +42,15 @@ def parse_log_line(log_line: str) -> dict | None:
     log_level_cleaned = log_level.strip("[](){}")
     print(log_level_cleaned)
 
-    # 4. Prepare log data
+    # Prepare log data
     log_data = [message_parts[0], log_level_cleaned, message_parts[2]]
     print(log_data)
 
-    # 5. Create and return a dictionary with the extracted parts.
-    data_template = zip(headings, log_data) # match headings with data
-    log_dict = dict(data_template) # turn into readable dictionary
+    # Create and return a dictionary with the extracted parts.
+    # match headings with data
+    # turn into readable dictionary
+    data_template = zip(headings, log_data) 
+    log_dict = dict(data_template) 
     return log_dict
 
 parse_log_line("2024-05-20T14:00:05Z {ERROR} Failed to connect to database.")
